@@ -1,0 +1,21 @@
+{
+  "name": "eatsoon-receipt-processor",
+  "version": "1.0.0",
+  "description": "AWS Lambda function for processing receipt images using AWS Textract",
+  "main": "index.js",
+  "scripts": {
+    "deploy": "zip -r receipt-processor.zip . && aws lambda update-function-code --function-name eatsoon-receipt-processor --zip-file fileb://receipt-processor.zip",
+    "create": "zip -r receipt-processor.zip . && aws lambda create-function --function-name eatsoon-receipt-processor --runtime nodejs18.x --role arn:aws:iam::YOUR_ACCOUNT_ID:role/eatsoon-lambda-role --handler index.handler --zip-file fileb://receipt-processor.zip"
+  },
+  "dependencies": {
+    "aws-sdk": "^2.1490.0",
+    "axios": "^1.6.0"
+  },
+  "engines": {
+    "node": "18.x"
+  },
+  "private": true
+}
+
+
+
